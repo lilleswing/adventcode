@@ -1,15 +1,14 @@
 import datetime
 import os.path
 import sys
+import shutil
 
 import requests
 
 
 def main(day, cookie):
     url = f"https://adventofcode.com/2026/day/{day}/input"
-    headers = {
-        "cookie": f"session={cookie}"
-    }
+    headers = {"cookie": f"session={cookie}"}
     response = requests.get(url, headers=headers)
     if len(str(day)) == 1:
         day = f"0{day}"
@@ -27,15 +26,14 @@ def main(day, cookie):
 
     app_fname = f"day{day}.py"
     if not os.path.exists(app_fname):
-        with open(app_fname, "w") as f:
-            f.write("")
+        shutil.copy2("template.py", app_fname)
 
 
 def read_cookie_from_env():
-    lines = open('.env').readlines()
+    lines = open(".env").readlines()
     for line in lines:
-        if line.startswith('COOKIE='):
-            return line.split('=')[1].strip()
+        if line.startswith("COOKIE="):
+            return line.split("=")[1].strip()
     raise ValueError("Failed to read cookie from .env")
 
 
