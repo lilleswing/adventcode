@@ -1,4 +1,5 @@
 import sys
+import datetime
 
 DAY = "02"
 
@@ -27,6 +28,10 @@ if __name__ == "__main__":
         fn = part1
     else:
         fn = part2
+    start_time = datetime.datetime.now()
     data = parse_input(infile)
     retval = fn(data)
+    end_time = datetime.datetime.now()
     print(f"{sys.argv[1]} Result: {retval}")
+    elapsed_time = end_time - start_time
+    print(f"Elapsed: {elapsed_time.seconds}s")
