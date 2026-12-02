@@ -1,19 +1,30 @@
-INFILE = "day01.sample"
+import sys
+
+DAY = "02"
+
+def parse_input(fname):
+    with open(fname) as fin:
+        lines = [x.strip() for x in fin]
+        return lines
 
 
-def parse_input():
-    lines = [x.strip() for x in open(INFILE).readlines()]
-    return lines
+def part1(data):
+    pass
 
 
-def part1():
-    data = parse_input()
-
-
-def part2():
-    data = parse_input()
-
+def part2(data):
+    pass
 
 if __name__ == "__main__":
-    part1()
-    part2()
+    if sys.argv[1] in ("part1", "part2"):
+        infile = f"day{DAY}.in"
+    else:
+        infile = f"day{DAY}.sample"
+
+    if sys.argv[1] in ("part1", "test1"):
+        fn = part1
+    else:
+        fn = part2
+    data = parse_input(infile)
+    retval = fn(data)
+    print(f"{sys.argv[1]} Result: {retval}")
