@@ -5,16 +5,17 @@ INFILE = "day02.in"
 PATTERN = "roygbvroygbv"
 distances = {}
 for i in range(len(PATTERN)):
-    for j in range(i+1, len(PATTERN)):
+    for j in range(i + 1, len(PATTERN)):
         c1, c2 = PATTERN[i], PATTERN[j]
-        if (c1,c2) in distances:
+        if (c1, c2) in distances:
             continue
-        distances[(c1,c2)] = j-i
+        distances[(c1, c2)] = j - i
 
 
 def parse_input():
     lines = [x.strip() for x in open(INFILE).readlines()]
     return lines[0]
+
 
 def solve1(program):
     starting_letter = "r"
@@ -24,10 +25,12 @@ def solve1(program):
         starting_letter = c
     return total
 
+
 def test_part1():
     program = "roygbv"
     result = solve1(program)
     assert result == 11
+
 
 def part1():
     data = parse_input()
@@ -52,12 +55,12 @@ def greedy_choice(current_char, options):
 
 def part2():
     data = parse_input()
-    #data = "groovyyoyo"
+    # data = "groovyyoyo"
     options = defaultdict(int)
     for c in data:
         options[c] += 1
     total = 0
-    starting_letter = 'r'
+    starting_letter = "r"
     while sum(options.values()) > 0:
         step_size, starting_letter = greedy_choice(starting_letter, options)
         options[starting_letter] -= 1

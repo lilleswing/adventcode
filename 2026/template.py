@@ -2,6 +2,7 @@ import sys
 
 DAY = "02"
 
+
 def parse_input(fname):
     with open(fname) as fin:
         lines = [x.strip() for x in fin]
@@ -14,6 +15,7 @@ def part1(data):
 
 def part2(data):
     pass
+
 
 if __name__ == "__main__":
     if sys.argv[1] in ("part1", "part2"):
