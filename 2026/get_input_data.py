@@ -1,9 +1,21 @@
+from pathlib import Path
+from string import Template
 import datetime
 import os.path
 import sys
 import shutil
 
 import requests
+
+def create_template(day):
+    template_text = Path("template.py.j2").read_text(encoding="utf-8")
+    tmpl = Template(template_text)
+    result = tmpl.safe_substitute(
+        DAY=day
+    )
+    app_fname = f"day{day}.py"
+    with open(app_fname, 'w') as fout:
+        fout.write(result)
 
 
 def main(day, cookie):
@@ -26,7 +38,7 @@ def main(day, cookie):
 
     app_fname = f"day{day}.py"
     if not os.path.exists(app_fname):
-        shutil.copy2("template.py", app_fname)
+        create_template(day)
 
 
 def read_cookie_from_env():
