@@ -1,20 +1,19 @@
-from pathlib import Path
-from string import Template
 import datetime
 import os.path
-import sys
 import shutil
+import sys
+from pathlib import Path
+from string import Template
 
 import requests
+
 
 def create_template(day):
     template_text = Path("template.py.j2").read_text(encoding="utf-8")
     tmpl = Template(template_text)
-    result = tmpl.safe_substitute(
-        DAY=day
-    )
+    result = tmpl.safe_substitute(DAY=day)
     app_fname = f"day{day}.py"
-    with open(app_fname, 'w') as fout:
+    with open(app_fname, "w") as fout:
         fout.write(result)
 
 
