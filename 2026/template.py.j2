@@ -34,4 +34,4 @@ if __name__ == "__main__":
     end_time = datetime.datetime.now()
     print(f"{sys.argv[1]} Result: {retval}")
     elapsed_time = end_time - start_time
-    print(f"Elapsed: {elapsed_time.seconds}s")
+    print(f"Elapsed: {elapsed_time.total_seconds()}s")

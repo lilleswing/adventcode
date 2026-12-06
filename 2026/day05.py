@@ -54,7 +54,8 @@ class Replace:
         self.a = a
         self.b = b
     def __call__(self, s):
-        return s.replace(self.a, self.b, -1)
+        s_new = s.replace(self.a, self.b, -1)
+        return str(int(s_new))
     def __repr__(self) -> str:
         return f"[{self.a}->{self.b}]"
 
@@ -104,14 +105,12 @@ def parse_input(fname):
     return retval
 
 def bfs(fns, starting_locs, max_depth):
-    explored = set()
-    to_expand = deque([starting_locs])
+    explored = {x[0] for x in starting_locs}
+    to_expand = deque(starting_locs)
     while len(to_expand) > 0:
         state, depth = to_expand.popleft()
         if depth == max_depth+1:
             break
-        if state in explored:
-            continue
         g = Game(state, fns)
         new_moves = g.make_move()
         explored.add(state)
@@ -123,13 +122,13 @@ def bfs(fns, starting_locs, max_depth):
 
 
 def part1(data):
-    retval = bfs(data, ("0", 0), 3)
+    retval = bfs(data, [("0", 0)], 3)
     print(retval)
     return sum([int(x) for x in retval])
 
 
 def part2(data):
-    retval = bfs(data, ("0", 0), float('inf'))
+    retval = bfs(data, [("0", 0)], float('inf'))
     print(retval)
     return sum([int(x) for x in retval])
 
@@ -150,4 +149,4 @@ if __name__ == "__main__":
     end_time = datetime.datetime.now()
     print(f"{sys.argv[1]} Result: {retval}")
     elapsed_time = end_time - start_time
-    print(f"Elapsed: {elapsed_time.seconds}s")
+    print(f"Elapsed: {elapsed_time.total_seconds()}s")
