@@ -1,13 +1,13 @@
+import datetime
+import re
 import sys
 from collections import deque
-import re
-import datetime
-from typing import Callable, Any
+from typing import Callable
 
 DAY = "05"
 
 
-class Game(object):
+class Game:
     def __init__(self, starting_val: str, moves: list[Callable]):
         self.moves = moves
         self.starting_val = starting_val

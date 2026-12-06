@@ -2,7 +2,7 @@ from collections import defaultdict
 
 
 def part1():
-    lines = [x.strip() for x in open("day01.in").readlines()]
+    lines = [x.strip() for x in open("day01.in")]
     counter = defaultdict(int)
     for v in lines:
         counter[v] += 1
@@ -13,7 +13,7 @@ def part1():
 
 
 def part2():
-    lines = [x.strip() for x in open("day01.in").readlines()]
+    lines = [x.strip() for x in open("day01.in")]
     counter = defaultdict(int)
     for v in lines:
         counter[v] += 1

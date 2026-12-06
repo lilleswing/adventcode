@@ -13,7 +13,7 @@ for i in range(len(PATTERN)):
 
 
 def parse_input():
-    lines = [x.strip() for x in open(INFILE).readlines()]
+    lines = [x.strip() for x in open(INFILE)]
     return lines[0]
 
 

@@ -1,6 +1,5 @@
 import datetime
 import os.path
-import shutil
 import sys
 from pathlib import Path
 from string import Template
