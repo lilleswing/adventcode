@@ -10,6 +10,7 @@ def parse_input(fname):
         lines = [x.strip() for x in fin]
         return lines
 
+
 def split_word(s, l):
     retval = []
     while len(s) > 0:
@@ -17,26 +18,27 @@ def split_word(s, l):
         retval.append(s_part)
     return np.array([list(x) for x in retval])
 
+
 def part1_valid(m):
     for c in range(m.shape[1]):
         letter_set = set(m[:, c].tolist())
-        letter_set.discard('?')
+        letter_set.discard("?")
         if len(letter_set) > 1:
             return False
     return True
+
 
 def solve1(barcode: str):
     cut_len = 1
     while cut_len < len(barcode):
         my_barcode = barcode
         while len(my_barcode) % cut_len != 0:
-            my_barcode += '?'
+            my_barcode += "?"
         parts = split_word(my_barcode, cut_len)
         if part1_valid(parts):
             return parts.shape[1]
         cut_len += 1
     return len(barcode)
-
 
 
 def part1(data):
