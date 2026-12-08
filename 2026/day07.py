@@ -2,14 +2,16 @@ from functools import lru_cache
 from frozendict import frozendict
 import sys
 import datetime
+import numpy as np
 
 
 DAY = "07"
 
 
 class At:
-    def __init__(self, r, c):
+    def __init__(self, label, r, c):
         self.name = "at"
+        self.label = label
         self.r = r
         self.c = c
 
@@ -26,8 +28,9 @@ class At:
 
 
 class From:
-    def __init__(self, r, c, relative):
+    def __init__(self, label, r, c, relative):
         self.name = "from"
+        self.label = label
         self.r = r
         self.c = c
         self.relative = relative
@@ -48,8 +51,9 @@ class From:
 
 
 class Between:
-    def __init__(self, a1, a2):
+    def __init__(self, label, a1, a2):
         self.name = "between"
+        self.label = label
         self.a1 = a1
         self.a2 = a2
 
@@ -69,30 +73,6 @@ class Between:
         r = (l1[0] + l2[0]) / 2.0
         c = (l1[1] + l2[1]) / 2.0
         return r, c
-
-class Along:
-    def __init__(self, a1, a2):
-        self.name = "along"
-        self.a1 = a1
-        self.a2 = a2
-
-    def __hash__(self) -> int:
-        return hash((self.name, self.a1, self.a2))
-
-    def __eq__(self, value: object, /) -> bool:
-        if not isinstance(value, Along):
-            return False
-        return (self.a1, self.a2) == (value.a1, value.a2)
-
-    def resolve(self, location_map):
-        l1 = location_map[self.a1]
-        l2 = location_map[self.a2]
-        if l1 is None or l2 is None:
-            return None
-        dr = l2[0] - l1[0]
-        dc = l2[1] - l1[1]
-        return l2[0] + dr, l2[1] + dc
-
 
 @lru_cache
 def resolve_location(name, locations):
@@ -115,85 +95,76 @@ def parse_input(fname):
     with open(fname) as fin:
         lines = [x.strip() for x in fin]
     retval = {}
+    p2retval = []
     for line in lines:
         vals = line.split(" ")
         if "between" in vals:
             a1, a2 = vals[-3], vals[-1]
-            retval[vals[0]] = Between(a1, a2)
+            retval[vals[0]] = Between(vals[0], a1, a2)
+            p2retval.append(Between(vals[0], a1,a2))
             continue
         if "at" in vals:
             r, c = vals[-1].split(",")
-            retval[vals[0]] = At(int(r), int(c))
+            retval[vals[0]] = At(vals[0], int(r), int(c))
+            p2retval.append(At(vals[0], int(r), int(c)))
             continue
         if "from" in vals:
             r, c = vals[2].split(",")
-            retval[vals[0]] = From(int(r), int(c), vals[-1])
+            retval[vals[0]] = From(vals[0], int(r), int(c), vals[-1])
+            p2retval.append(From(vals[0], int(r), int(c), vals[-1]))
             continue
         raise ValueError(f"Unable to parse {line}")
-    return frozendict(retval)
+    return frozendict(retval), p2retval
 
 
 def part1(data):
+    data, _ = data
     print(data)
     return resolve_location("SHOVEL", data)
 
 
-def count_resolved_locations(location_map):
-    total = 0
-    for v in location_map.values():
-        if v is not None:
-            total += 1
-    return total
-
-
-def resolve_locations2(full_relationships, location_map):
-    progress = False
-    for spot, resolvers in full_relationships.items():
-        if location_map[spot] is not None:
-            continue
-        print(f'attempting to resolve {spot}')
-        for resolver in resolvers:
-            location = resolver.resolve(location_map)
-            if location is not None:
-                location_map[spot] = location
-                progress = True
-    return progress
-
-
-
 def part2(data):
-    # Fill full_data with reverse relationships
-    full_relationships = {k: [v] for k, v in data.items()}
-    for k, v in data.items():
-        if v.name == "at":
-            continue
-        if v.name == "from":
-            dr, dc = v.r, v.c
-            if v.relative not in full_relationships:
-                full_relationships[v.relative] = []
-            full_relationships[v.relative].append(From(-dr, -dc, k))
-        if v.name == "between":
-            if v.a1 not in full_relationships:
-                full_relationships[v.a1] = []
-            if v.a2 not in full_relationships:
-                full_relationships[v.a2] = []
-            full_relationships[v.a1].append(Along(v.a2, k))
-            full_relationships[v.a2].append(Along(v.a1, k))
+    """
+    Setup system of equations
+    Ax = b
+    each line of the input is an equation
+    each column is a variable
+    x_i is (r,c) from x_j -> x_i - x_j = (r,c)
+    x_i is at (r,c) -> x_i = (r,c)
+    x_i is between x_j and x_k ->
+        2x_i - x_j - x_k - x_k = 0
+    """
+    part1_answer = part1(data)
+    _, data = data
+    col_names = set()
+    for line in data:
+        col_names.add(line.label)
+        if line.name == 'from':
+            col_names.add(line.relative)
+        if line.name == 'between':
+            col_names.add(line.a1)
+            col_names.add(line.a2)
+    col_idx = {x:y for x,y in zip(col_names, range(len(col_names)))}
+    rows, cols = (len(data), len(col_idx))
+    A = np.zeros(shape=(rows, cols))
+    b = np.zeros(shape=(rows, 2))
+    for r, line in enumerate(data):
+        if line.name == 'at':
+            A[r][col_idx[line.label]] = 1
+            b[r] = [line.r, line.c]
+        if line.name == 'from':
+            A[r][col_idx[line.label]] = 1
+            A[r][col_idx[line.relative]] = -1
+            b[r] = [line.r, line.c]
+        if line.name == 'between':
+            A[r][col_idx[line.label]] = 2
+            A[r][col_idx[line.a1]] = -1
+            A[r][col_idx[line.a2]] = -1
 
-    location_map = {}
-    for key in full_relationships:
-        try:
-            r, c = resolve_location(key, data)
-            location_map[key] = (r, c)
-        except Exception as e:
-            location_map[key] = None
-    while True:
-        made_progress = resolve_locations2(full_relationships, location_map)
-        if not made_progress:
-            break
+    x, residuals, rank, s = np.linalg.lstsq(A, b)
+    print(x[col_idx['SHOVEL']], part1_answer)
+    return x[col_idx['X']]
 
-
-    return location_map["X"]
 
 
 if __name__ == "__main__":
