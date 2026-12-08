@@ -16,6 +16,7 @@ name = "advent2026"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "frozendict" },
     { name = "jupyterlab", version = "4.5.11", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.10'" },
     { name = "jupyterlab", version = "4.6.7", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
     { name = "networkx", version = "3.2.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.10'" },
@@ -32,6 +33,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
+    { name = "frozendict" },
     { name = "jupyterlab" },
     { name = "networkx" },
     { name = "numpy" },
@@ -911,6 +913,39 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/02/01/248d44fbda9e78fa1a7b5a475194bef4c4a3e285db286419f3bb42f2efdf/fqdn-1.6.0.tar.gz", hash = "sha256:e39bf62e2a9481aa2cb780554fdfd944dd8ee5f230eb831684d539cbafed8de2", size = 130737, upload-time = "2026-09-28T05:43:35.482Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/15/d5/a8f9149b97cced9e1f4bff92ff0b6206120e2c853ae774d7020d6ecd8fa8/fqdn-1.6.0-py3-none-any.whl", hash = "sha256:6c793c312ccfa29981e1135b3ef5e1277ebe639731a6b0f7350d90e96e63f0b4", size = 12569, upload-time = "2026-09-28T05:43:33.951Z" },
+]
+
+[[package]]
+name = "frozendict"
+version = "2.5.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/ed/45/7335e29396dde7c9ec00c4758c46bb7d4a9f07ca0a351ae58b814ca6b6a4/frozendict-2.5.1.tar.gz", hash = "sha256:b79b0c133220c5976ff05b8bfe3c1215119caa6255f477a309151fd5e2c2c0c3", size = 337443, upload-time = "2026-10-30T20:37:01.879Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/9d/9c/ec02c8085e388c89355604431566485461b080f1e5315e36d7a2d4ce7508/frozendict-2.5.1-cp310-cp310-macosx_10_9_universal2.whl", hash = "sha256:b49f3c24b6ebca99521cfd63a54e49e3b99ba298eaddee712cfb823b446683b7", size = 62279, upload-time = "2026-10-30T20:35:55.662Z" },
+    { url = "https://files.pythonhosted.org/packages/4a/b5/821cdd97571b2f041ccf7ec82065392e48d2ac5815baacdc6dbbfb2b1031/frozendict-2.5.1-cp310-cp310-manylinux2014_ppc64le.manylinux_2_17_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:8cae5bfba358da3991168560e2455f5df3c11667c8e185b026178a0bbd84a30e", size = 133848, upload-time = "2026-10-30T20:35:57.088Z" },
+    { url = "https://files.pythonhosted.org/packages/2e/7c/6756b50c408eca8bc8efacb405be697ab7a5c87733201e84d42e80a043bd/frozendict-2.5.1-cp310-cp310-manylinux2014_s390x.manylinux_2_17_s390x.manylinux_2_28_s390x.whl", hash = "sha256:35a01d3607f8faa2e85daa888941331e044c4b595c5972090669bf2dc42d4199", size = 132269, upload-time = "2026-10-30T20:35:58.446Z" },
+    { url = "https://files.pythonhosted.org/packages/ae/90/820372922efa381c45f7eb695457f831759459ec86430ab69073262b8637/frozendict-2.5.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:bf31d18fbbe835bc043f8a0b984023987cdf6f3f64879e4c73d099ca890d9ff3", size = 123436, upload-time = "2026-10-30T20:35:59.611Z" },
+    { url = "https://files.pythonhosted.org/packages/78/d4/10a984986361b9cc964d032c6c0de4f6d246ee1fb5242ca66271378733f3/frozendict-2.5.1-cp310-cp310-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:9c8f1f2a776c16d89b40f7648d01ce06fd398031e98e244851616409ed08b54e", size = 118150, upload-time = "2026-10-30T20:36:00.833Z" },
+    { url = "https://files.pythonhosted.org/packages/fc/c9/33c833dcbfc99c8c00ae14b8a6c0dcb4064f1fb12592121ba4dc926abfe5/frozendict-2.5.1-cp310-cp310-musllinux_1_2_armv7l.whl", hash = "sha256:c8da4d485d2c1cf7e79291a4c38f35d69adbca75829b8b2ef4ef9d6216cada0f", size = 113732, upload-time = "2026-10-30T20:36:02.392Z" },
+    { url = "https://files.pythonhosted.org/packages/33/e0/d7aa8e4692067d15dc94b6eb2f4412c51a2ed87fbeaf9b6d2105b7b6dbca/frozendict-2.5.1-cp310-cp310-musllinux_1_2_i686.whl", hash = "sha256:4c952945ed419af55f0fb80777fdd67c61f80734891cab28e6164bd7d05a877a", size = 116671, upload-time = "2026-10-30T20:36:03.753Z" },
+    { url = "https://files.pythonhosted.org/packages/be/97/4e4c7c934a450ce6d691ff623ea49762c352342b06c2d109c9173efce259/frozendict-2.5.1-cp310-cp310-musllinux_1_2_ppc64le.whl", hash = "sha256:11e8070834a81b14ffaef809f4a061dcd0fbab898f9ea07fb8d972b59648771a", size = 130617, upload-time = "2026-10-30T20:36:05.08Z" },
+    { url = "https://files.pythonhosted.org/packages/72/c1/bdabd6b2816f1c13b2695425c46e5e49d9c6bc050b55184dda0e516dd6d1/frozendict-2.5.1-cp310-cp310-musllinux_1_2_riscv64.whl", hash = "sha256:22fd0dab2479b5f8bd9e0697351caeb8278b71d790e2aca6ae005c17c7050f41", size = 117451, upload-time = "2026-10-30T20:36:06.247Z" },
+    { url = "https://files.pythonhosted.org/packages/a7/0c/5cb21207481f4f275d15c262e031b67581b5e880d3d5b4675d7707ee9f8e/frozendict-2.5.1-cp310-cp310-musllinux_1_2_s390x.whl", hash = "sha256:0e2803b9f41dcd3ee6c1680cc425a0e5115b34d26e21f2b167832eac84f6926f", size = 127433, upload-time = "2026-10-30T20:36:08.084Z" },
+    { url = "https://files.pythonhosted.org/packages/0c/56/d945a8e6637db20a2afdf15a3bf5ee8f98a11072a9bd1331bc86baab0605/frozendict-2.5.1-cp310-cp310-win32.whl", hash = "sha256:a7596eacbba13713b82c851bcb5c1da7b44f6a166ef1cf887c4d5fd6d6e9c7d6", size = 36029, upload-time = "2026-10-30T20:36:09.306Z" },
+    { url = "https://files.pythonhosted.org/packages/ee/35/7f9d4cb6b78467116d3710c8cf95fe0804d4682814443913fd5ded093e7a/frozendict-2.5.1-cp310-cp310-win_amd64.whl", hash = "sha256:2f085ad897a9fdecb3a13eccb8739809204f39b16dc7c63329d492e4fb133661", size = 39106, upload-time = "2026-10-30T20:36:10.34Z" },
+    { url = "https://files.pythonhosted.org/packages/c2/60/8110563144fc45f8d03edcef75ee1b2416aa65019272e86cdf4be5eddb98/frozendict-2.5.1-cp39-cp39-macosx_10_9_universal2.whl", hash = "sha256:52618b53539e2c4f8dd9ba0427b970acca305e99515618b9e37911104f1067a2", size = 61423, upload-time = "2026-10-30T20:36:45.584Z" },
+    { url = "https://files.pythonhosted.org/packages/54/f5/1b6954f647d523bea7e408dfc188dcd08caa5d60cc0b699994a25ebd4e45/frozendict-2.5.1-cp39-cp39-manylinux2014_ppc64le.manylinux_2_17_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:9621fa37304a5fbeaccacd9e5bd4cf601d7d39a1464b6310e04dc07cc9c4eab9", size = 126027, upload-time = "2026-10-30T20:36:47.269Z" },
+    { url = "https://files.pythonhosted.org/packages/46/2b/34ed0e86ea39356e66b00f701a06de8d6dfb3ae863d66ff017f86c85b045/frozendict-2.5.1-cp39-cp39-manylinux2014_s390x.manylinux_2_17_s390x.manylinux_2_28_s390x.whl", hash = "sha256:0321bfcaaa30654b358000d1e395dca4710a8202f2e5d4ac228cd22867b7dab9", size = 122338, upload-time = "2026-10-30T20:36:48.827Z" },
+    { url = "https://files.pythonhosted.org/packages/49/e3/9a7c2ef1f5105bd3865aeedde76cc2f8546a0d577203f866b53404c7c80c/frozendict-2.5.1-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:03ac45992f8a11bca91641858216b41381f08df7990b843b8719faba40ccafa5", size = 116704, upload-time = "2026-10-30T20:36:50.302Z" },
+    { url = "https://files.pythonhosted.org/packages/fc/a4/765e048cccabd0ab0eeded148e73a071a6f844036f3c76ffd114af476b43/frozendict-2.5.1-cp39-cp39-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:3b291e54c17740ee02798d7f18290882f36a10b0388b76d89ab51d6fe716399d", size = 112324, upload-time = "2026-10-30T20:36:51.515Z" },
+    { url = "https://files.pythonhosted.org/packages/60/5d/0d778610d08f2691f036af2aca51e24d78b2f3b342b7c6b6772ddb4accce/frozendict-2.5.1-cp39-cp39-musllinux_1_2_armv7l.whl", hash = "sha256:509db063b2b1ecddd328b0aee0e855cedac08b637f3a7b5fe80b6e2535126e9f", size = 108223, upload-time = "2026-10-30T20:36:52.687Z" },
+    { url = "https://files.pythonhosted.org/packages/80/88/1c614de86e828d3bf53db3710f924c7d3515a73ca09ccc49e67d631f4553/frozendict-2.5.1-cp39-cp39-musllinux_1_2_i686.whl", hash = "sha256:ddaa5c7538e688e161e2695293c4e2aca0d439594cf4ae2949ac0b323b68f7e9", size = 110548, upload-time = "2026-10-30T20:36:53.934Z" },
+    { url = "https://files.pythonhosted.org/packages/83/22/7ef94a7345bd27acfec151ca83b900120409fddfce19e2fe5202f5f8734e/frozendict-2.5.1-cp39-cp39-musllinux_1_2_ppc64le.whl", hash = "sha256:acd3e0c1c296d181b6a58d006b55083fccc1483d1f763e8e040cb1076b72ae23", size = 123213, upload-time = "2026-10-30T20:36:55.266Z" },
+    { url = "https://files.pythonhosted.org/packages/6c/98/e9caa1f8060ddd95058fee6e8bb59791a6de6fcc306374804b8be47c8fb0/frozendict-2.5.1-cp39-cp39-musllinux_1_2_riscv64.whl", hash = "sha256:6cf2059c7cc631810587ee59e22d4d31d34bc53cea995750c02b2c8fb874a417", size = 111807, upload-time = "2026-10-30T20:36:56.426Z" },
+    { url = "https://files.pythonhosted.org/packages/6b/1f/e5a77197bc1e28fde904ccd00bde611dcb4bf4bb8ed6602ebd3b16b65421/frozendict-2.5.1-cp39-cp39-musllinux_1_2_s390x.whl", hash = "sha256:586bd91b6f08c1cce823a724da4eab2a758eb739109a278c3ed427bac2d1a224", size = 118876, upload-time = "2026-10-30T20:36:57.586Z" },
+    { url = "https://files.pythonhosted.org/packages/a7/cc/a6edd69909ed917ef1e801bd5117ca5bcefed17a9862ad9ef2cf90c1e480/frozendict-2.5.1-cp39-cp39-win32.whl", hash = "sha256:53a8fdc807db8d7e9c05e76b89057b2bcd40f8eb198aeb28138ea33564c7ee0f", size = 35851, upload-time = "2026-10-30T20:36:58.616Z" },
+    { url = "https://files.pythonhosted.org/packages/e5/ce/f96938fe0f5aa333db6a7d33e8f309765f80120c0f9822326991e9995d25/frozendict-2.5.1-cp39-cp39-win_amd64.whl", hash = "sha256:545b7ad020c291f7889215e67484e15064a21d2338e6758cdf81479d42cb61c9", size = 38721, upload-time = "2026-10-30T20:36:59.571Z" },
+    { url = "https://files.pythonhosted.org/packages/60/98/0902e074fb777b4064594a3a18773a50d661dbb8d73b7487fdf63ba088cc/frozendict-2.5.1-py3-none-any.whl", hash = "sha256:b6e602e286b912beca1e12615f50eda6c74646b440c8cfde34221adee6c98c5e", size = 18055, upload-time = "2026-10-30T20:37:00.614Z" },
 ]
 
 [[package]]

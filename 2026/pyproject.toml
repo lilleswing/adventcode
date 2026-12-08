@@ -10,7 +10,8 @@ dependencies = [
     "numpy",
     "requests",
     "jupyterlab",
-    "networkx"
+    "networkx",
+    "frozendict"
 ]
 
 [tool.setuptools]
